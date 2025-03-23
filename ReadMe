@@ -1,0 +1,6 @@
+# 実行方法
+
+```sh
+netflix-to-csv netflix_titles.en.str --output netflix_titles.csv
+-- output はオプション
+```
