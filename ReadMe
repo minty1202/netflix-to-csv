@@ -4,3 +4,9 @@
 netflix-to-csv netflix_titles.en.str --output netflix_titles.csv
 -- output はオプション
 ```
+
+## 更新コマンド
+
+```sh
+cargo install --path .
+```

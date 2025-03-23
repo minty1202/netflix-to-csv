@@ -58,13 +58,16 @@ fn parse_file(file_path: &str) -> Vec<FileBlock> {
 
 #[derive(Debug, Serialize)]
 struct CsvBlock {
+    #[serde(rename = "No")]
     no: usize,
-    #[serde(rename = "start")]
-    start: String,
-    #[serde(rename = "end")]
-    end: String,
-    #[serde(rename = "text")]
+    #[serde(rename = "Text")]
     text: String,
+    #[serde(rename = "Translated")]
+    translated: String,
+    #[serde(rename = "Start")]
+    start: String,
+    #[serde(rename = "End")]
+    end: String,
 }
 
 // HTML タグを削除する関数
@@ -100,9 +103,10 @@ fn convert_file_block_to_csv_block(file_block: FileBlock) -> CsvBlock {
     let (no, start, end, text) = parse_line(file_block.no, &file_block.time_range, &file_block.text);
     CsvBlock {
         no: no,
+        text: text,
+        translated: "".to_string(),
         start: start,
         end: end,
-        text: text,
     }
 }
 
